@@ -8,6 +8,8 @@
 
 Built from the ground up with functional programming, type safety, and modern .NET patterns. Successor to the [original RestClient.Net](https://www.nuget.org/packages/RestClient.Net.Abstractions).
 
+[Work on this repository from your phone](CLOUD-SETUP.md).
+
 ## What Makes It Different
 
 This library is uncompromising in its approach to type safety and functional design:
