@@ -43,7 +43,7 @@ public partial class MainWindowViewModel(IHttpClientFactory httpClientFactory) :
         switch (result)
         {
             case OkPosts(var posts):
-                Posts = new ObservableCollection<Post>(posts);
+                Posts = [.. posts];
                 StatusMessage = $"✓ Loaded {posts.Count} posts";
                 break;
             case ErrorPosts(ExceptionErrorString(var ex)):

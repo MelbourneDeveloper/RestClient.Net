@@ -147,14 +147,17 @@ public static class ModelGenerator
                 // Recursively resolve the type
                 var baseType = MapOpenApiType(nonNullSchema, schemas);
                 // Make it nullable since it's in an anyOf with null
-                return baseType.EndsWith('?') ? baseType : $"{baseType}?";
+                return AnnotateNullable(baseType, true);
             }
         }
 
+        var isNullable = (schemaObj.Type & JsonSchemaType.Null) == JsonSchemaType.Null;
+        var schemaType = schemaObj.Type & ~JsonSchemaType.Null;
+
         // Handle arrays
-        if (schemaObj.Type == JsonSchemaType.Array)
+        if (schemaType == JsonSchemaType.Array)
         {
-            return schemaObj.Items is OpenApiSchemaReference itemsRef
+            var arrayType = schemaObj.Items is OpenApiSchemaReference itemsRef
                 ? itemsRef.Reference.Id == null
                     ? "List<object>"
                     : schemas != null
@@ -172,16 +175,21 @@ public static class ModelGenerator
                         _ => "List<object>",
                     }
                     : "List<object>";
+            return AnnotateNullable(arrayType, isNullable);
         }
 
         // Handle primitive types
-        return schemaObj.Type switch
+        var primitiveType = schemaType switch
         {
             JsonSchemaType.Integer => schemaObj.Format == "int64" ? "long" : "int",
             JsonSchemaType.Number => schemaObj.Format == "double" ? "double" : "float",
             JsonSchemaType.String => "string",
             JsonSchemaType.Boolean => "bool",
-            _ => "object",
+            _ => null,
         };
+        return primitiveType is null ? "object" : AnnotateNullable(primitiveType, isNullable);
     }
+
+    private static string AnnotateNullable(string type, bool isNullable) =>
+        isNullable && !type.EndsWith('?') ? $"{type}?" : type;
 }
