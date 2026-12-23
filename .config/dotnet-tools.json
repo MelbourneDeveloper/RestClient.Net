@@ -3,14 +3,14 @@
   "isRoot": true,
   "tools": {
     "csharpier": {
-      "version": "0.30.2",
+      "version": "1.4.3",
       "commands": [
         "dotnet-csharpier"
       ],
       "rollForward": false
     },
     "fantomas": {
-      "version": "6.3.15",
+      "version": "8.1.4",
       "commands": [
         "fantomas"
       ],
