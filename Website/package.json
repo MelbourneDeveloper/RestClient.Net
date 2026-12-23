@@ -12,14 +12,14 @@
     "clean": "node -e \"require('node:fs').rmSync('_site', {recursive: true, force: true})\""
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2",
-    "@playwright/test": "^1.40.0",
-    "acorn": "8.18.0",
-    "parse5": "8.0.1"
+    "@11ty/eleventy": "^3.1.8",
+    "@playwright/test": "^1.66.1",
+    "acorn": "8.19.2",
+    "parse5": "8.1.1"
   },
   "dependencies": {
     "@11ty/eleventy-plugin-syntaxhighlight": "5.0.2",
-    "markdown-it": "14.3.3",
-    "markdown-it-anchor": "9.2.0"
+    "markdown-it": "15.1.1",
+    "markdown-it-anchor": "10.1.0"
   }
 }
